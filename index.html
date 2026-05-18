@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Mastery — El Currículo</title>
+<meta name="description" content="El currículo completo para dominar Claude Code: 12 partes, 78 lecciones, de instalación a $30K+ en proyectos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --bg-elev: #111113;
+    --bg-card: #131316;
+    --border: #1f1f22;
+    --border-strong: #2a2a2e;
+    --text: #f5f3ee;
+    --text-mid: #a09e98;
+    --text-mute: #5b5955;
+    --accent: #d97757;
+    --accent-soft: #e8a17d;
+    --gold: #e6c98a;
+    --max-w: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Subtle noise/grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1, 0 0 0 0 1, 0 0 0 0 1, 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+  }
+
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 120px 0 100px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 48px;
+  }
+
+  .wordmark .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 16px var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-soft);
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+  }
+
+  .hero .subtitle {
+    font-size: 18px;
+    color: var(--text-mid);
+    max-width: 580px;
+    margin: 0 auto 56px;
+    line-height: 1.5;
+  }
+
+  .meta-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg-elev);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    text-transform: uppercase;
+  }
+
+  .meta-row strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .meta-row .sep {
+    color: var(--text-mute);
+  }
+
+  /* ===== JUMP NAV ===== */
+  .jumpnav {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .jumpnav-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .jumpnav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .jumpnav-grid a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .jumpnav-grid a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--bg-card);
+  }
+
+  .jumpnav-grid .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ===== PARTS ===== */
+  .part {
+    padding: 110px 0 90px;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 40px;
+  }
+
+  .part-head {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+    align-items: start;
+  }
+
+  .part-number {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 180px;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    position: relative;
+  }
+
+  .part-number .ampersand {
+    color: var(--accent);
+  }
+
+  .part-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 80, "SOFT" 40;
+    font-weight: 400;
+    font-size: clamp(34px, 4.2vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .part-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .part-meta strong {
+    color: var(--accent-soft);
+    font-weight: 500;
+  }
+
+  .part-summary {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    max-width: 580px;
+  }
+
+  /* ===== LESSONS ===== */
+  .lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .lesson {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    transition: background 0.2s ease;
+  }
+
+  .lesson:first-child { border-top: 1px solid var(--border-strong); }
+  .lesson:last-child { border-bottom: 1px solid var(--border-strong); }
+
+  .lesson:hover {
+    background: linear-gradient(90deg, transparent, var(--bg-elev) 50%, transparent);
+  }
+
+  .lesson-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-mute);
+    padding-top: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .lesson-content h3 {
+    font-family: 'Geist', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .lesson-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .lesson-content li {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .lesson-content li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 8px;
+    height: 1px;
+    background: var(--text-mute);
+  }
+
+  /* ===== BONUS ===== */
+  .bonus-section {
+    padding: 110px 0 90px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .bonus-section .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .bonus-section h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 100, "SOFT" 40;
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .bonus-section h2 em {
+    font-style: italic;
+    color: var(--accent-soft);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  .bonus-section .lede {
+    font-size: 16px;
+    color: var(--text-mid);
+    max-width: 540px;
+    margin: 0 auto 56px;
+  }
+
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    text-align: left;
+    margin-top: 48px;
+  }
+
+  .bonus-card {
+    padding: 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  .bonus-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    background: var(--bg-card);
+  }
+
+  .bonus-card .icon {
+    font-size: 22px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .bonus-card h4 {
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .bonus-card p {
+    font-size: 13px;
+    color: var(--text-mute);
+    line-height: 1.4;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    padding: 110px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse 60% 80% at 50% 0%, rgba(217, 119, 87, 0.07), transparent 70%),
+      var(--bg);
+  }
+
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 60;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 720px;
+    margin: 0 auto 24px;
+  }
+
+  .cta-section h2 em {
+    font-style: italic;
+    color: var(--accent-soft);
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+
+  .cta-section p {
+    font-size: 17px;
+    color: var(--text-mid);
+    max-width: 520px;
+    margin: 0 auto 40px;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    border-radius: 100px;
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    letter-spacing: -0.005em;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(217, 119, 87, 0.25);
+  }
+
+  .cta-button .arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .cta-button:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 0 80px;
+    text-align: center;
+  }
+
+  footer .foot-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 8px;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+  }
+
+  footer .foot-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+  }
+
+  footer .back-top {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 100px;
+    transition: all 0.2s ease;
+  }
+
+  footer .back-top:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: fadeUp 0.8s ease-out backwards; }
+  .hero .wordmark { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero .subtitle { animation-delay: 0.35s; }
+  .hero .meta-row { animation-delay: 0.5s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .container { padding: 0 22px; }
+    .hero { padding: 80px 0 70px; }
+    .part { padding: 70px 0 60px; }
+    .part-head {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .part-number { font-size: 110px; }
+    .lesson {
+      grid-template-columns: 64px 1fr;
+      gap: 18px;
+    }
+    .meta-row {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 20px;
+      font-size: 11px;
+    }
+    .bonus-section, .cta-section { padding: 80px 0 70px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 44px; }
+    .part-number { font-size: 90px; }
+    .meta-row .sep { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="wordmark">
+      <span class="dot"></span>
+      <span>Claude Code · Currículo 2026</span>
+    </div>
+    <h1>Claude Code <em>Mastery</em>.<br>De cero a $30K+.</h1>
+    <p class="subtitle">El currículo completo para dominar Claude Code: construir, desplegar y vender sistemas reales. En español, sin relleno.</p>
+    <div class="meta-row">
+      <span><strong>12</strong> partes</span>
+      <span class="sep">·</span>
+      <span><strong>78</strong> lecciones</span>
+      <span class="sep">·</span>
+      <span><strong>5+</strong> horas</span>
+      <span class="sep">·</span>
+      <span><strong>11</strong> bonus</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JUMP NAV ============ -->
+<nav class="jumpnav">
+  <div class="container">
+    <div class="jumpnav-label">Salta a una parte</div>
+    <div class="jumpnav-grid">
+      <a href="#part-1"><span class="num">01</span><span>Fundamentos</span></a>
+      <a href="#part-2"><span class="num">02</span><span>Web Real</span></a>
+      <a href="#part-3"><span class="num">03</span><span>Power Features</span></a>
+      <a href="#part-4"><span class="num">04</span><span>Memoria</span></a>
+      <a href="#part-5"><span class="num">05</span><span>Agente Hermes</span></a>
+      <a href="#part-6"><span class="num">06</span><span>Apps</span></a>
+      <a href="#part-7"><span class="num">07</span><span>Construye lo que sea</span></a>
+      <a href="#part-8"><span class="num">08</span><span>Diseño</span></a>
+      <a href="#part-9"><span class="num">09</span><span>MCP Avanzado</span></a>
+      <a href="#part-10"><span class="num">10</span><span>Multi-Agente</span></a>
+      <a href="#part-11"><span class="num">11</span><span>Producción</span></a>
+      <a href="#part-12"><span class="num">12</span><span>Monetiza</span></a>
+      <a href="#bonus"><span class="num">★</span><span>Bonus</span></a>
+      <a href="recursos.html"><span class="num">▶</span><span>Recursos</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PART 01 ============ -->
+<section class="part" id="part-1">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">01</div>
+      <div>
+        <h2 class="part-title">Fundamentos<br>+ Setup</h2>
+        <div class="part-meta"><strong>11 lecciones</strong> · ~30 min · instalar → CLAUDE.md → Plan Mode</div>
+        <p class="part-summary">El punto de partida. Instalación, interfaz, planes, permisos, slash commands y los dos mayores unlocks: CLAUDE.md y Plan Mode.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">1.1</div>
+        <div class="lesson-content">
+          <h3>Instalar Claude Code</h3>
+          <ul>
+            <li>Descarga del app de escritorio</li>
+            <li>Instalación por terminal</li>
+            <li>Primera ejecución + API key</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.2</div>
+        <div class="lesson-content">
+          <h3>Tour por la interfaz</h3>
+          <ul>
+            <li>Barra lateral + ajustes</li>
+            <li>Terminal vs GUI</li>
+            <li>Antigravity vs VS Code</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.3</div>
+        <div class="lesson-content">
+          <h3>Free vs Pro vs Max</h3>
+          <ul>
+            <li>Qué te da cada plan</li>
+            <li>Cuál realmente necesitas</li>
+            <li>Cuándo conviene subir</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.4</div>
+        <div class="lesson-content">
+          <h3>Modos de permisos</h3>
+          <ul>
+            <li>Antes de editar (seguro por defecto)</li>
+            <li>Edita automáticamente (velocidad)</li>
+            <li>Bypass (solo en builds en vivo)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.5</div>
+        <div class="lesson-content">
+          <h3>Las 5 superficies de Claude</h3>
+          <ul>
+            <li>Chat · Cowork · Claude Code</li>
+            <li>Agentes administrados · API</li>
+            <li>Cuándo usar cuál</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.6</div>
+        <div class="lesson-content">
+          <h3>Slash commands diarios</h3>
+          <ul>
+            <li><code>/context</code> <code>/compact</code> <code>/clear</code></li>
+            <li><code>/model</code> <code>/cost</code></li>
+            <li>Árbol de decisión para cada uno</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.7</div>
+        <div class="lesson-content">
+          <h3>Organiza tu escritorio</h3>
+          <ul>
+            <li>Pregúntale a Claude qué construyes</li>
+            <li>Estructura de carpetas auto-creada</li>
+            <li>30 segundos, listo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.8</div>
+        <div class="lesson-content">
+          <h3>Conecta tus herramientas</h3>
+          <ul>
+            <li>Supabase, Gmail, Pinecone</li>
+            <li>YouTube, Notion, Drive</li>
+            <li>Cuándo construir un connector custom</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.9</div>
+        <div class="lesson-content">
+          <h3>Estructura de carpetas</h3>
+          <ul>
+            <li>Code vs Cowork</li>
+            <li>Dónde viven los Skills</li>
+            <li>Dónde va CLAUDE.md</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.10</div>
+        <div class="lesson-content">
+          <h3>Git + GitHub desde día 1</h3>
+          <ul>
+            <li>Por qué lo necesitas ya</li>
+            <li>Setup en 2 minutos</li>
+            <li>Bitwarden para secretos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">1.11</div>
+        <div class="lesson-content">
+          <h3>CLAUDE.md + Plan Mode</h3>
+          <ul>
+            <li>Los dos mayores unlocks del curso</li>
+            <li>Tour por un CLAUDE.md de producción</li>
+            <li>Demo en vivo de Plan Mode</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 02 ============ -->
+<section class="part" id="part-2">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">02</div>
+      <div>
+        <h2 class="part-title">Construye un sitio<br>web real</h2>
+        <div class="part-meta"><strong>10 lecciones</strong> · de cero a desplegado · sistema 3 pasos</div>
+        <p class="part-summary">Inteligencia de competencia → Diseño → Hosting. Spec-first, agentes en paralelo, SEO de base y deploy en Vercel en cámara.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">2.1</div>
+        <div class="lesson-content">
+          <h3>El sistema de 3 pasos</h3>
+          <ul>
+            <li>Inteligencia → Diseño → Hosting</li>
+            <li>Por qué spec-first siempre gana</li>
+            <li>Qué construimos hoy, en concreto</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.2</div>
+        <div class="lesson-content">
+          <h3>Scrapeando la competencia</h3>
+          <ul>
+            <li>Elige targets · scrapea con Firecrawl + Apify</li>
+            <li>Captura estructura, copy y estilo</li>
+            <li>Convierte el scrape en output estructurado</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.3</div>
+        <div class="lesson-content">
+          <h3>Brief de diseño estructurado</h3>
+          <ul>
+            <li>Research → spec</li>
+            <li>Qué necesita Claude exactamente</li>
+            <li>La plantilla del brief (tuya)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.4</div>
+        <div class="lesson-content">
+          <h3>Skill: UI UX Pro Max</h3>
+          <ul>
+            <li>Qué hace este Skill</li>
+            <li>Run en vivo</li>
+            <li>Tuyo para quedarte</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.5</div>
+        <div class="lesson-content">
+          <h3>Agentes en paralelo</h3>
+          <ul>
+            <li>Construye 3 versiones a la vez</li>
+            <li>Compáralas lado a lado</li>
+            <li>Elige una e itera</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.6</div>
+        <div class="lesson-content">
+          <h3>SEO de base</h3>
+          <ul>
+            <li>Meta + schema markup</li>
+            <li>Sitemap + robots.txt</li>
+            <li>Core Web Vitals</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.7</div>
+        <div class="lesson-content">
+          <h3>UI Sniping</h3>
+          <ul>
+            <li>Roba patrones que ya funcionan</li>
+            <li>Qué sitios estudiar</li>
+            <li>Cómo adaptar sin copiar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.8</div>
+        <div class="lesson-content">
+          <h3>Despliega en Vercel</h3>
+          <ul>
+            <li>Conecta el repo</li>
+            <li>Variables de entorno</li>
+            <li>URL en vivo en cámara</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.9</div>
+        <div class="lesson-content">
+          <h3>Verifica el trabajo de Claude</h3>
+          <ul>
+            <li>El error #1 de principiantes</li>
+            <li>Qué chequear y cuándo</li>
+            <li>Cómo rechazar mal output</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">2.10</div>
+        <div class="lesson-content">
+          <h3>Debuggea como pro</h3>
+          <ul>
+            <li>Lee el error primero</li>
+            <li>Patrones de git stash + reset</li>
+            <li>Re-prompt con contexto</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 03 ============ -->
+<section class="part" id="part-3">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">03</div>
+      <div>
+        <h2 class="part-title">Power Features</h2>
+        <div class="part-meta"><strong>12 lecciones</strong> · Skills · Hooks · MCP · Subagentes · Critic Loop · Dispatch</div>
+        <p class="part-summary">El arsenal completo. Aprende a estirar Claude Code más allá del chat: automatización, orquestación y patrones de calidad.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">3.1</div>
+        <div class="lesson-content">
+          <h3>Skills desde cero</h3>
+          <ul>
+            <li>Qué son los Skills realmente</li>
+            <li>Estructura de SKILL.md</li>
+            <li>Tu primer Skill funcional</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.2</div>
+        <div class="lesson-content">
+          <h3>Marketplaces de Skills + seguridad</h3>
+          <ul>
+            <li>Cowork + skills.sh</li>
+            <li>Qué instalar (y qué no)</li>
+            <li>Checklist de vetting</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.3</div>
+        <div class="lesson-content">
+          <h3>Construye tu propio Skill</h3>
+          <ul>
+            <li>Walkthrough en vivo</li>
+            <li>Tuyo para quedarte</li>
+            <li>Patrones reusables</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.4</div>
+        <div class="lesson-content">
+          <h3>Gestión de tokens</h3>
+          <ul>
+            <li>Cuánto cuestan las cosas de verdad</li>
+            <li>Routing de modelos (Opus / Sonnet / Haiku)</li>
+            <li>Claude vs Codex en eficiencia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.5</div>
+        <div class="lesson-content">
+          <h3>Context rot, explicado</h3>
+          <ul>
+            <li>Cuándo las conversaciones se pudren</li>
+            <li><code>/compact</code> vs <code>/clear</code>: árbol de decisión</li>
+            <li>Sesiones cortas y enfocadas siempre ganan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.6</div>
+        <div class="lesson-content">
+          <h3>Routines (agentes 24/7)</h3>
+          <ul>
+            <li>Qué son las Routines</li>
+            <li>Construye tu primera</li>
+            <li>Casos de uso reales</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.7</div>
+        <div class="lesson-content">
+          <h3>Hooks: automatización</h3>
+          <ul>
+            <li>Pre/post tool calls</li>
+            <li>Auto-format, auto-test</li>
+            <li>Demo en vivo: contact form</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.8</div>
+        <div class="lesson-content">
+          <h3>MCP en cristiano</h3>
+          <ul>
+            <li>Qué es MCP realmente</li>
+            <li>Pre-built vs custom</li>
+            <li>Por qué necesitarías uno</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.9</div>
+        <div class="lesson-content">
+          <h3>Construye un MCP custom</h3>
+          <ul>
+            <li>Build de servidor en vivo</li>
+            <li>Deploy + compartir</li>
+            <li>Conecta a Claude Code</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.10</div>
+        <div class="lesson-content">
+          <h3>Subagentes + worktrees</h3>
+          <ul>
+            <li>Delega trabajo enfocado</li>
+            <li>Builds en paralelo sin chocar</li>
+            <li>Cuándo usar cada uno</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.11</div>
+        <div class="lesson-content">
+          <h3>Critic loop autónomo</h3>
+          <ul>
+            <li>LLM-as-judge para calidad</li>
+            <li>Output que se auto-corrige</li>
+            <li>Orquestación avanzada</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">3.12</div>
+        <div class="lesson-content">
+          <h3>Dispatch · Scheduled · Plugins</h3>
+          <ul>
+            <li>Dispatch (la forma nueva)</li>
+            <li>Scheduled Tasks</li>
+            <li>El marketplace de plugins</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 04 ============ -->
+<section class="part" id="part-4">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">04</div>
+      <div>
+        <h2 class="part-title">Sistema<br>de memoria</h2>
+        <div class="part-meta"><strong>6 lecciones</strong> · Pinecone + NotebookLM + Granola + Obsidian · 3 niveles de recall</div>
+        <p class="part-summary">Memoria que persiste de verdad. Tres niveles, cuatro herramientas, una sola interfaz para consultar todo lo que has hecho.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">4.1</div>
+        <div class="lesson-content">
+          <h3>Los 3 niveles de memoria</h3>
+          <ul>
+            <li>Contexto (ahora mismo)</li>
+            <li>Proyecto (por proyecto)</li>
+            <li>Largo plazo (para siempre)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">4.2</div>
+        <div class="lesson-content">
+          <h3>NotebookLM</h3>
+          <ul>
+            <li>Conocimiento que persiste</li>
+            <li>Consulta todo lo que has hecho</li>
+            <li>Audio overviews como bonus</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">4.3</div>
+        <div class="lesson-content">
+          <h3>Pinecone</h3>
+          <ul>
+            <li>Memoria vectorial, recall infinito</li>
+            <li>Conecta a Claude Code</li>
+            <li>Queries reales en cámara</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">4.4</div>
+        <div class="lesson-content">
+          <h3>Granola para reuniones</h3>
+          <ul>
+            <li>Auto-transcribe cada llamada</li>
+            <li>Convierte reuniones en memoria</li>
+            <li>Consulta lo que se dijo, semanas después</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">4.5</div>
+        <div class="lesson-content">
+          <h3>Memoria en carpetas CSV</h3>
+          <ul>
+            <li>Data estructurada de largo plazo</li>
+            <li>Claude la consulta directamente</li>
+            <li>Cuándo gana a Pinecone</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">4.6</div>
+        <div class="lesson-content">
+          <h3>Obsidian RAG (estilo Karpathy)</h3>
+          <ul>
+            <li>Vault como segundo cerebro, todo local</li>
+            <li>Embebe notas, consulta con Claude</li>
+            <li>El workflow Karpathy, de punta a punta</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 05 ============ -->
+<section class="part" id="part-5">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">05</div>
+      <div>
+        <h2 class="part-title">Agente Hermes</h2>
+        <div class="part-meta"><strong>4 lecciones</strong> · construye tu propio operador IA · cableado a memoria</div>
+        <p class="part-summary">Tu agente personal con voz, memoria y autonomía. El hub que conecta tu sistema completo.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">5.1</div>
+        <div class="lesson-content">
+          <h3>Construye tu agente Hermes</h3>
+          <ul>
+            <li>Qué es un agente Hermes</li>
+            <li>Por qué querrías uno</li>
+            <li>Cómo construirlo paso a paso</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">5.2</div>
+        <div class="lesson-content">
+          <h3>Conecta a tu sistema de memoria</h3>
+          <ul>
+            <li>Wire Hermes con Pinecone</li>
+            <li>Interfaz unificada</li>
+            <li>Consulta cualquier fuente desde un sitio</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">5.3</div>
+        <div class="lesson-content">
+          <h3>Patrones de orquestación</h3>
+          <ul>
+            <li>Hermes como hub central</li>
+            <li>Delegación a sub-agentes</li>
+            <li>Loops de feedback</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">5.4</div>
+        <div class="lesson-content">
+          <h3>Personaliza la personalidad</h3>
+          <ul>
+            <li>System prompts profundos</li>
+            <li>Voz y tono consistentes</li>
+            <li>Tu agente, tu estilo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 06 ============ -->
+<section class="part" id="part-6">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">06</div>
+      <div>
+        <h2 class="part-title">Apps completas</h2>
+        <div class="part-meta"><strong>5 lecciones</strong> · framework BLAST + Stripe + auth + Resend</div>
+        <p class="part-summary">Del prototipo a la app que cobra. Auth, base de datos, emails y pagos — todo cableado con Claude Code.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">6.1</div>
+        <div class="lesson-content">
+          <h3>Arquitectura de apps</h3>
+          <ul>
+            <li>Front-end</li>
+            <li>Back-end (DB, auth, APIs)</li>
+            <li>Automatizaciones + integraciones</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">6.2</div>
+        <div class="lesson-content">
+          <h3>Framework BLAST</h3>
+          <ul>
+            <li>Qué significa BLAST</li>
+            <li>Cuándo usarlo</li>
+            <li>Walkthrough en vivo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">6.3</div>
+        <div class="lesson-content">
+          <h3>Flujos de login</h3>
+          <ul>
+            <li>Modal + Claude Routines</li>
+            <li>Auth que de verdad funciona</li>
+            <li>Patrones de user management</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">6.4</div>
+        <div class="lesson-content">
+          <h3>Email marketing con Resend</h3>
+          <ul>
+            <li>Conecta Resend en minutos</li>
+            <li>Transaccionales + broadcasts</li>
+            <li>Captura leads · dispara secuencias</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">6.5</div>
+        <div class="lesson-content">
+          <h3>Pagos con Stripe</h3>
+          <ul>
+            <li>Conecta Stripe</li>
+            <li>Pago en vivo en cámara</li>
+            <li>Manejo de edge cases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 07 ============ -->
+<section class="part" id="part-7">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">07</div>
+      <div>
+        <h2 class="part-title">Construye<br>lo que sea</h2>
+        <div class="part-meta"><strong>3 lecciones</strong> · primeros principios · pipeline lead-gen · stack de agencia</div>
+        <p class="part-summary">Cómo abordar cualquier problema desde cero. Sistemas que escalan, no hacks.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">7.1</div>
+        <div class="lesson-content">
+          <h3>Diseño desde primeros principios</h3>
+          <ul>
+            <li>El framework Musk</li>
+            <li>Descompón cualquier problema</li>
+            <li>Reconstruye sistemáticamente</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">7.2</div>
+        <div class="lesson-content">
+          <h3>Lead scraping → Instantly</h3>
+          <ul>
+            <li>Encuentra targets con Apify + Firecrawl</li>
+            <li>Enriquece la data con Claude</li>
+            <li>Push a Instantly en minutos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">7.3</div>
+        <div class="lesson-content">
+          <h3>Stack de agencia de marketing</h3>
+          <ul>
+            <li>Setup completo de agencia</li>
+            <li>Flujo de delivery a clientes</li>
+            <li>Empaquetar para escalar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 08 ============ -->
+<section class="part" id="part-8">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">08</div>
+      <div>
+        <h2 class="part-title">Sistemas<br>de diseño</h2>
+        <div class="part-meta"><strong>7 lecciones</strong> · Claude Code Design · HTML decks · 3D · video · imágenes · logos</div>
+        <p class="part-summary">El stack visual completo. De assets autogenerados a presentaciones HTML, 3D y videos generados con IA.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">8.1</div>
+        <div class="lesson-content">
+          <h3>Claude Code Design (nuevo)</h3>
+          <ul>
+            <li>La feature de diseño recién lanzada</li>
+            <li>Cuándo usarla vs Figma / Stitch</li>
+            <li>Walkthrough en vivo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">8.2</div>
+        <div class="lesson-content">
+          <h3>Presentaciones HTML</h3>
+          <ul>
+            <li>Como este workbook</li>
+            <li>Animaciones integradas</li>
+            <li>Exporta y comparte</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">8.3</div>
+        <div class="lesson-content">
+          <h3>Gráficos animados</h3>
+          <ul>
+            <li>Drop-in para cualquier sitio</li>
+            <li>Patrones CSS-only + GSAP</li>
+            <li>Motion que convierte</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">8.4</div>
+        <div class="lesson-content">
+          <h3>Spline 3D</h3>
+          <ul>
+            <li>Cuándo vale la pena 3D</li>
+            <li>Trade-offs de performance</li>
+            <li>Walkthrough de integración</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">8.5</div>
+        <div class="lesson-content">
+          <h3>ElevenLabs + Higgsfield</h3>
+          <ul>
+            <li>Generación de voz</li>
+            <li>Generación de video</li>
+            <li>Pipeline combinado</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">8.6</div>
+        <div class="lesson-content">
+          <h3>Imágenes con Nano Banana</h3>
+          <ul>
+            <li>Mejores patrones de prompts</li>
+            <li>Workflow de producción</li>
+            <li>Control de calidad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">8.7</div>
+        <div class="lesson-content">
+          <h3>Auto-fetch de brand assets</h3>
+          <ul>
+            <li>Scrapea cualquier logo de cualquier URL con Firecrawl</li>
+            <li>Librería de assets en minutos</li>
+            <li>Drop directo en tus builds</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 09 ============ -->
+<section class="part" id="part-9">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">09</div>
+      <div>
+        <h2 class="part-title">MCP avanzado</h2>
+        <div class="part-meta"><strong>6 lecciones</strong> · servidores propios · marketplaces · producción</div>
+        <p class="part-summary">El protocolo que conecta a Claude con todo lo demás. De anatomía interna a deploy en producción con Meta Ads, Notion y Shopify como referencias reales.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">9.1</div>
+        <div class="lesson-content">
+          <h3>Anatomía de un servidor MCP</h3>
+          <ul>
+            <li>Tools, resources, prompts</li>
+            <li>Transport: stdio vs HTTP/SSE</li>
+            <li>Cuándo usar cada transport</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">9.2</div>
+        <div class="lesson-content">
+          <h3>MCP para tu stack interno</h3>
+          <ul>
+            <li>Conecta CRM, base de datos, tools internas</li>
+            <li>Auth + manejo de secretos</li>
+            <li>Patrones de seguridad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">9.3</div>
+        <div class="lesson-content">
+          <h3>Marketplaces de MCP</h3>
+          <ul>
+            <li>Anthropic registry + Smithery</li>
+            <li>Cómo elegir un connector confiable</li>
+            <li>Audit checklist</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">9.4</div>
+        <div class="lesson-content">
+          <h3>Despliega tu MCP en producción</h3>
+          <ul>
+            <li>Hosting en Vercel / Railway</li>
+            <li>Versionado + breaking changes</li>
+            <li>Logs y observabilidad</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">9.5</div>
+        <div class="lesson-content">
+          <h3>Prompts que activan tus tools</h3>
+          <ul>
+            <li>Cómo Claude descubre lo que tienes</li>
+            <li>Descripciones que disparan bien</li>
+            <li>Anti-patrones que matan tu connector</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">9.6</div>
+        <div class="lesson-content">
+          <h3>Casos reales: Meta Ads, Notion, Shopify</h3>
+          <ul>
+            <li>Walkthroughs de connectors reales</li>
+            <li>Qué hacen bien</li>
+            <li>Qué copiarías a tu propio MCP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 10 ============ -->
+<section class="part" id="part-10">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">10</div>
+      <div>
+        <h2 class="part-title">Workflows<br>multi-agente</h2>
+        <div class="part-meta"><strong>5 lecciones</strong> · orquestación · paralelismo · critic-actor</div>
+        <p class="part-summary">Cuando un agente no basta. Patrones de coordinación: paralelos, jerárquicos, con crítico y con git worktrees.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">10.1</div>
+        <div class="lesson-content">
+          <h3>Cuándo usar múltiples agentes</h3>
+          <ul>
+            <li>Señales de que necesitas dividir</li>
+            <li>Coste vs velocidad</li>
+            <li>Tradeoffs honestos</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">10.2</div>
+        <div class="lesson-content">
+          <h3>Subagentes en paralelo</h3>
+          <ul>
+            <li>Misma tarea, varias soluciones</li>
+            <li>Reduce y elige</li>
+            <li>Patrones de coordinación</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">10.3</div>
+        <div class="lesson-content">
+          <h3>Orquestador + workers</h3>
+          <ul>
+            <li>Un cerebro, muchas manos</li>
+            <li>Reparte tareas atómicas</li>
+            <li>Recolecta y consolida resultados</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">10.4</div>
+        <div class="lesson-content">
+          <h3>Loops critic-actor</h3>
+          <ul>
+            <li>Un agente propone, otro juzga</li>
+            <li>Iteración hasta convergencia</li>
+            <li>Cuándo parar el loop</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">10.5</div>
+        <div class="lesson-content">
+          <h3>Worktrees + ramas paralelas</h3>
+          <ul>
+            <li>Git worktrees explicados</li>
+            <li>Múltiples builds, cero conflictos</li>
+            <li>Estrategia de merge</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 11 ============ -->
+<section class="part" id="part-11">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">11</div>
+      <div>
+        <h2 class="part-title">Cumplimiento<br>y producción</h2>
+        <div class="part-meta"><strong>5 lecciones</strong> · HIPAA · GDPR · higiene de API · monitoreo · SDK</div>
+        <p class="part-summary">De prototipo a producción sin romper nada. Seguridad, monitoreo y el camino oficial del SDK.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">11.1</div>
+        <div class="lesson-content">
+          <h3>HIPAA · GDPR · API keys</h3>
+          <ul>
+            <li>Qué no puedes compartir con Claude</li>
+            <li>Opciones de self-hosting</li>
+            <li>Higiene de API keys</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">11.2</div>
+        <div class="lesson-content">
+          <h3>Prompts más seguros para builds</h3>
+          <ul>
+            <li>Prompts que cazan bugs</li>
+            <li>Workflow de auditoría de seguridad</li>
+            <li>Antes de hacer ship</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">11.3</div>
+        <div class="lesson-content">
+          <h3>El stack imprescindible</h3>
+          <ul>
+            <li>RAG · Claude · Antigravity</li>
+            <li>Vercel · GitHub</li>
+            <li>Qué hace cada pieza</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">11.4</div>
+        <div class="lesson-content">
+          <h3>Monitorea en producción</h3>
+          <ul>
+            <li>Qué trackear de verdad</li>
+            <li>Patrones de error recovery</li>
+            <li>Uptime + alertas</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">11.5</div>
+        <div class="lesson-content">
+          <h3>SDK + certificación</h3>
+          <ul>
+            <li>Básicos del Anthropic SDK</li>
+            <li>El camino de certificación</li>
+            <li>Cómo mantenerte al día</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 12 ============ -->
+<section class="part" id="part-12">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">12</div>
+      <div>
+        <h2 class="part-title">Conviértelo<br>en $$$</h2>
+        <div class="part-meta"><strong>4 lecciones</strong> · pricing · empaquetado · propuestas · el sistema Build &amp; Sell</div>
+        <p class="part-summary">El skill solo no paga la factura. Cómo posicionar, vender y entregar deals de $30K+ sin outbound.</p>
+      </div>
+    </div>
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-num">12.1</div>
+        <div class="lesson-content">
+          <h3>Principios que te ahorran 5 años</h3>
+          <ul>
+            <li>Cambios de mentalidad</li>
+            <li>Qué importa de verdad</li>
+            <li>Los patrones que yo robaría primero</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">12.2</div>
+        <div class="lesson-content">
+          <h3>Deals de $30K–$50K, cero outbound</h3>
+          <ul>
+            <li>Cómo los cierro</li>
+            <li>Posicionamiento que funciona</li>
+            <li>El sistema de follow-up</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">12.3</div>
+        <div class="lesson-content">
+          <h3>El sistema Build &amp; Sell</h3>
+          <ul>
+            <li>El playbook real</li>
+            <li>Delivery a clientes + facturación con Stripe</li>
+            <li>Framework de pricing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-num">12.4</div>
+        <div class="lesson-content">
+          <h3>Dónde ir después</h3>
+          <ul>
+            <li>Comunidad</li>
+            <li>Builds en vivo semanales</li>
+            <li>Cómo seguir aprendiendo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BONUS ============ -->
+<section class="bonus-section" id="bonus">
+  <div class="container">
+    <div class="eyebrow">★ Bonus files</div>
+    <h2>11 archivos <em>extra</em></h2>
+    <p class="lede">Plantillas, prompts y configs listas para copiar. Se desbloquean a medida que publica cada parte.</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <span class="icon">📄</span>
+        <h4>Plantilla CLAUDE.md de producción</h4>
+        <p>El archivo que uso en proyectos reales.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">🔧</span>
+        <h4>5 Skills listos para producción</h4>
+        <p>Drop-in, probados, documentados.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">🪝</span>
+        <h4>Configuraciones de Hooks</h4>
+        <p>Auto-format, auto-test, auto-deploy.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">🔌</span>
+        <h4>Starter de servidor MCP custom</h4>
+        <p>Tu MCP funcionando en minutos.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">⚡</span>
+        <h4>Librería de prompts para Plan Mode</h4>
+        <p>Para arrancar cualquier proyecto con paso firme.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">🌐</span>
+        <h4>Cadena de prompts para sitio web</h4>
+        <p>Los 3 pasos completos.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">💸</span>
+        <h4>Cheatsheet de optimización de tokens</h4>
+        <p>Cuándo Opus, cuándo Haiku, cuándo nada.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">🧭</span>
+        <h4>Árbol de decisión de superficies</h4>
+        <p>Code · Cowork · Chat · Agentes · API.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">💰</span>
+        <h4>Desglose real de costes</h4>
+        <p>“$XX por el build completo” con números.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">🧾</span>
+        <h4>Framework de pricing + facturas</h4>
+        <p>Plantillas listas para enviar.</p>
+      </div>
+      <div class="bonus-card">
+        <span class="icon">💎</span>
+        <h4>Script de propuesta de $30K+</h4>
+        <p>El que cierra deals sin pelea.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Ya tienes el <em>mapa</em>.<br>Ahora a construir.</h2>
+    <p>Adapta este currículo, comparte cada parte con tu equipo o úsalo como esqueleto para tu propio curso.</p>
+    <a href="#part-1" class="cta-button">
+      Empieza por la parte 01
+      <span class="arrow">→</span>
+    </a>
+    <div style="margin-top: 20px;">
+      <a href="recursos.html" style="color: var(--text-mid); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 4px;">
+        o explora los recursos gratis →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-mark">Claude Code Mastery</div>
+    <div class="foot-meta">Currículo · 2026 · 12 partes · 78 lecciones</div>
+    <a href="#" class="back-top">↑ Volver arriba</a>
+  </div>
+</footer>
+
+</body>
+</html>

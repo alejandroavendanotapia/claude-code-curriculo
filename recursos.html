@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recursos · Claude Code Mastery</title>
+<meta name="description" content="Recursos curados para cada parte del currículo: videos gratis de YouTube, documentación oficial de Anthropic y guías técnicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --bg-elev: #111113;
+    --bg-card: #131316;
+    --bg-card-hover: #17171b;
+    --border: #1f1f22;
+    --border-strong: #2a2a2e;
+    --text: #f5f3ee;
+    --text-mid: #a09e98;
+    --text-mute: #5b5955;
+    --accent: #d97757;
+    --accent-soft: #e8a17d;
+    --gold: #e6c98a;
+    --es-tag: #6ba368;
+    --en-tag: #6b8aa3;
+    --max-w: 1180px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1, 0 0 0 0 1, 0 0 0 0 1, 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+  }
+
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(11, 11, 12, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar a.brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.2s ease;
+  }
+
+  .topbar a.brand:hover { color: var(--text); }
+
+  .topbar a.brand .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .topbar a.cta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .topbar a.cta:hover { color: var(--text); }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-weight: 400;
+    font-size: clamp(44px, 7vw, 80px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-soft);
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+  }
+
+  .hero .subtitle {
+    font-size: 18px;
+    color: var(--text-mid);
+    max-width: 620px;
+    margin: 0 auto 48px;
+    line-height: 1.5;
+  }
+
+  .hero .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg-elev);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lang-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .lang-dot.es { background: var(--es-tag); }
+  .lang-dot.en { background: var(--en-tag); }
+
+  /* ===== JUMP NAV ===== */
+  .jumpnav {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .jumpnav-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .jumpnav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .jumpnav-grid a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .jumpnav-grid a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--bg-card);
+  }
+
+  .jumpnav-grid .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ===== PART SECTIONS ===== */
+  .part {
+    padding: 100px 0 80px;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 80px;
+  }
+
+  .part-head {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+    align-items: start;
+  }
+
+  .part-number {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 140px;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--text);
+  }
+
+  .part-title {
+    font-family: 'Fraunces', serif;
+    font-variation-settings: "opsz" 80, "SOFT" 40;
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+  }
+
+  .part-summary {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.55;
+    max-width: 620px;
+  }
+
+  /* ===== RESOURCE GROUPS ===== */
+  .resource-group {
+    margin-bottom: 36px;
+  }
+
+  .resource-group:last-child { margin-bottom: 0; }
+
+  .resource-group h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .resource-group h3 .icon {
+    font-size: 14px;
+  }
+
+  /* ===== RESOURCE CARDS ===== */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 10px;
+  }
+
+  .resource {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .resource:hover {
+    border-color: var(--accent);
+    background: var(--bg-card-hover);
+    transform: translateY(-1px);
+  }
+
+  .resource-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .resource-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .resource-type .icon { font-size: 12px; }
+
+  .lang-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+
+  .lang-tag.es {
+    background: rgba(107, 163, 104, 0.12);
+    color: var(--es-tag);
+    border: 1px solid rgba(107, 163, 104, 0.25);
+  }
+
+  .lang-tag.en {
+    background: rgba(107, 138, 163, 0.12);
+    color: var(--en-tag);
+    border: 1px solid rgba(107, 138, 163, 0.25);
+  }
+
+  .resource-title {
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.35;
+    margin-bottom: 6px;
+    letter-spacing: -0.005em;
+  }
+
+  .resource:hover .resource-title { color: var(--accent-soft); }
+
+  .resource-source {
+    font-size: 12px;
+    color: var(--text-mute);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .resource-arrow {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: var(--text-mute);
+    font-size: 12px;
+    transition: all 0.2s ease;
+  }
+
+  .resource:hover .resource-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  footer .foot-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 12px;
+    font-variation-settings: "opsz" 144, "SOFT" 80, "WONK" 1;
+  }
+
+  footer .foot-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin-bottom: 24px;
+  }
+
+  footer .foot-links {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  footer .foot-links a {
+    display: inline-block;
+    color: var(--text-mid);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 100px;
+    transition: all 0.2s ease;
+  }
+
+  footer .foot-links a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: fadeUp 0.7s ease-out backwards; }
+  .hero .eyebrow { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero .subtitle { animation-delay: 0.3s; }
+  .hero .legend { animation-delay: 0.45s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .container { padding: 0 22px; }
+    .hero { padding: 70px 0 60px; }
+    .part { padding: 70px 0 60px; }
+    .part-head {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .part-number { font-size: 96px; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .hero .legend { font-size: 10px; gap: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 38px; }
+    .part-number { font-size: 82px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="dot"></span>
+        <span>← Currículo</span>
+      </a>
+      <a href="#part-1" class="cta">Recursos por parte</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">★ Material complementario</div>
+    <h1>Recursos <em>gratis</em><br>para cada parte</h1>
+    <p class="subtitle">Cursos oficiales con certificado, videos curados de YouTube en español e inglés, documentación de Anthropic y guías técnicas. Todo accesible sin pagar.</p>
+    <div class="legend">
+      <span class="legend-item"><span class="lang-dot es"></span> Español</span>
+      <span class="legend-item"><span class="lang-dot en"></span> Inglés</span>
+      <span class="legend-item">🎥 Video · 📄 Doc · 📖 Guía</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JUMP NAV ============ -->
+<nav class="jumpnav">
+  <div class="container">
+    <div class="jumpnav-label">Salta a una parte</div>
+    <div class="jumpnav-grid">
+      <a href="#part-1"><span class="num">01</span><span>Fundamentos</span></a>
+      <a href="#part-2"><span class="num">02</span><span>Web Real</span></a>
+      <a href="#part-3"><span class="num">03</span><span>Power Features</span></a>
+      <a href="#part-4"><span class="num">04</span><span>Memoria</span></a>
+      <a href="#part-5"><span class="num">05</span><span>Agente Hermes</span></a>
+      <a href="#part-6"><span class="num">06</span><span>Apps</span></a>
+      <a href="#part-7"><span class="num">07</span><span>Construye lo que sea</span></a>
+      <a href="#part-8"><span class="num">08</span><span>Diseño</span></a>
+      <a href="#part-9"><span class="num">09</span><span>MCP Avanzado</span></a>
+      <a href="#part-10"><span class="num">10</span><span>Multi-Agente</span></a>
+      <a href="#part-11"><span class="num">11</span><span>Producción</span></a>
+      <a href="#part-12"><span class="num">12</span><span>Monetiza</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PART 01 ============ -->
+<section class="part" id="part-1">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">01</div>
+      <div>
+        <h2 class="part-title">Fundamentos + Setup</h2>
+        <p class="part-summary">Empieza por el curso oficial de Anthropic (gratis y con certificado). Luego complementa con tutoriales completos en español.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">⭐</span> Imprescindibles oficiales</h3>
+      <div class="resource-grid">
+        <a href="https://anthropic.skilljar.com/claude-code-101" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Curso oficial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code 101 — Anthropic Academy</div>
+          <div class="resource-source">anthropic.skilljar.com · gratis · con certificado</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://code.claude.com/docs/en/overview" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Documentación</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code · Documentación oficial</div>
+          <div class="resource-source">code.claude.com/docs</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLYQsp-tXX9w4TPApr97et876K9bbDBO5Q" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Playlist</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Anthropic Claude Tutorials · Playlist oficial</div>
+          <div class="resource-source">YouTube · Anthropic</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎥</span> Cursos en español</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=73eFWU-edO4" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Curso completo</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Claude Code 2026 · Curso Completo en Español</div>
+          <div class="resource-source">YouTube · 4K, de cero a deploy</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=XXZ2wOom1l0" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Curso 4+ h</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Curso Completo de Claude Code (+4 horas)</div>
+          <div class="resource-source">YouTube · AILINK · recursos descargables</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=Wb_Vp96tmnk" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Curso express</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Claude Code en 50 Minutos · Curso completo</div>
+          <div class="resource-source">YouTube · AILINK</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=zImylCWbOWI" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Curso completo</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Claude Code · De Principiante a Experto</div>
+          <div class="resource-source">YouTube · Dominia Academy</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎥</span> Tutoriales en inglés</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=uFO9EAPINWo" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Visual breakdown</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Mastering Claude Code · Complete Visual Breakdown</div>
+          <div class="resource-source">YouTube · animaciones de cada concepto</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=XuSFUvUdvQA" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Resumen</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Anthropic's 7 Hour Claude Code Course in 27 Minutes</div>
+          <div class="resource-source">YouTube · síntesis del oficial</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=ntDIxaeo3Wg" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Beginner</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code · Full Tutorial for Beginners</div>
+          <div class="resource-source">YouTube</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 02 ============ -->
+<section class="part" id="part-2">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">02</div>
+      <div>
+        <h2 class="part-title">Construye un sitio web real</h2>
+        <p class="part-summary">Scraping de competencia con Firecrawl/Apify, build con Next.js y deploy en Vercel. Docs oficiales y el curso original que inspiró todo esto.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">📄</span> Scraping y datos</h3>
+      <div class="resource-grid">
+        <a href="https://docs.firecrawl.dev/es/advanced-scraping-guide" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Documentación</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Firecrawl · Guía avanzada de scraping</div>
+          <div class="resource-source">docs.firecrawl.dev/es</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.firecrawl.dev/blog/mastering-firecrawl-scrape-endpoint" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Tutorial completo</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">How to Use Firecrawl's Scrape API · Complete Tutorial</div>
+          <div class="resource-source">firecrawl.dev/blog</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://apify.com/apify/web-scraper" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Herramienta</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Apify Web Scraper · documentación + tutorial</div>
+          <div class="resource-source">apify.com · gratis hasta cierto uso</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://github.com/firecrawl/firecrawl" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Open source</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Firecrawl · GitHub repo (self-host gratis)</div>
+          <div class="resource-source">github.com/firecrawl</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🚀</span> Deploy en Vercel</h3>
+      <div class="resource-grid">
+        <a href="https://vercel.com/kb/guide/getting-started-with-nextjs-typescript-stripe" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Guía oficial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Getting started · Next.js + TypeScript + Stripe</div>
+          <div class="resource-source">vercel.com/kb</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://vercel.com/kb/guide/how-to-deploy-a-next-js-online-store-with-stripe" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Guía oficial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">How to deploy a Next.js online store</div>
+          <div class="resource-source">vercel.com/kb · paso a paso</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎥</span> El curso original</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=QoQBzR1NIqI" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> 4 horas</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">CLAUDE CODE FULL COURSE 4 HOURS · Build &amp; Sell</div>
+          <div class="resource-source">YouTube · Jack Roberts · el curso que inspiró todo esto</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 03 ============ -->
+<section class="part" id="part-3">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">03</div>
+      <div>
+        <h2 class="part-title">Power Features</h2>
+        <p class="part-summary">Skills, Hooks, Subagentes, Critic Loop. Las guías más completas que existen ahora mismo.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">⭐</span> Guías de referencia</h3>
+      <div class="resource-grid">
+        <a href="https://github.com/anthropics/claude-code/blob/main/plugins/README.md" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Oficial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code Plugins · README oficial</div>
+          <div class="resource-source">github.com/anthropics</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://alexop.dev/posts/understanding-claude-code-full-stack/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Guía técnica</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Understanding Claude Code's Full Stack</div>
+          <div class="resource-source">alexop.dev · MCP, Skills, Subagents, Hooks</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://blakecrosley.com/guides/claude-code" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Guía CLI</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code CLI · Complete Guide (v2.1+)</div>
+          <div class="resource-source">blakecrosley.com · actualizada con Opus 4.7</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://learnwithhasan.com/claude-code-guide/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Reference</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code · The Complete Guide</div>
+          <div class="resource-source">learnwithhasan.com · 30+ configs listas</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">📖</span> Deep dives por feature</h3>
+      <div class="resource-grid">
+        <a href="https://medium.com/@mishra.shashank35/claude-code-skills-subagents-hooks-and-plugins-a-practical-overview-572de7cedb20" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Práctico</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Skills, Subagents, Hooks &amp; Plugins · Práctico</div>
+          <div class="resource-source">Medium · Shashank Mishra</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://dev.to/vibehackers/claude-code-hooks-subagents-power-features-the-complete-guide-2026-c71" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Completo</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Hooks, Subagents &amp; Power Features 2026</div>
+          <div class="resource-source">dev.to/vibehackers</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://medium.com/becoming-for-better/taming-claude-code-a-guide-to-claude-md-and-hooks-ed059879991c" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> CLAUDE.md</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Taming Claude Code · CLAUDE.md and Hooks</div>
+          <div class="resource-source">Medium · Mustafa Morbel</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.penligent.ai/hackinglabs/inside-claude-code-the-architecture-behind-tools-memory-hooks-and-mcp/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Arquitectura</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Inside Claude Code · La arquitectura por dentro</div>
+          <div class="resource-source">penligent.ai</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 04 ============ -->
+<section class="part" id="part-4">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">04</div>
+      <div>
+        <h2 class="part-title">Sistema de memoria</h2>
+        <p class="part-summary">RAG con Pinecone, NotebookLM como segundo cerebro, Obsidian para todo local. El stack completo de memoria persistente.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎥</span> NotebookLM y Obsidian</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=sRjh5dM4cko" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Tutorial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">NotebookLM + Obsidian Changed How I Retain Info</div>
+          <div class="resource-source">YouTube</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://artemxtech.substack.com/p/notebooklm-has-a-knowledge-graph" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Stack avanzado</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code + NotebookLM + Obsidian Research Stack</div>
+          <div class="resource-source">artemxtech.substack.com</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://classcentral.com/course/youtube-google-s-rag-experiment-notebooklm-293885" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Demo</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Google's RAG Experiment · NotebookLM Overview</div>
+          <div class="resource-source">YouTube · Sam Witteveen</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎥</span> RAG con Pinecone y n8n</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=ilt4r9QyFgE" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Beginner</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Beginner's RAG AI Agent Tutorial · n8n + Pinecone</div>
+          <div class="resource-source">YouTube · sin código</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=DrIxmyuqXgQ" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Paso a paso</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Build a RAG Chatbot · n8n + Pinecone + Drive</div>
+          <div class="resource-source">YouTube</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=4kXisbPnNsU" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Actualizado</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">The NEW Way to Build RAG Agents in Minutes</div>
+          <div class="resource-source">YouTube · templates gratis</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 05 ============ -->
+<section class="part" id="part-5">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">05</div>
+      <div>
+        <h2 class="part-title">Agente Hermes</h2>
+        <p class="part-summary">Construye tu propio operador IA conectado a tu memoria. Patrones de orquestación, workflows reales de Anthropic.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">⭐</span> Patrones de agentes</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=ASAaKhK1B5w" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Workflow real</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Even Anthropic Engineers Use This Claude Code Workflow</div>
+          <div class="resource-source">YouTube · workflow oficial de ingenieros</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.developersdigest.tech/blog/claude-code-agent-teams-subagents-2026" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Playbook</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code Agent Teams · 2026 Playbook</div>
+          <div class="resource-source">developersdigest.tech</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.ranketai.com/en/blog/explainer-claude-code-skills-fork-subagents-2026-03-31" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Avanzado</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code Advanced Patterns · Skills, Fork, Subagents</div>
+          <div class="resource-source">ranketai.com</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 06 ============ -->
+<section class="part" id="part-6">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">06</div>
+      <div>
+        <h2 class="part-title">Apps completas</h2>
+        <p class="part-summary">Templates de Vercel que ya incluyen auth, base de datos, Stripe y deploy. Clonas, configuras y ya cobras.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">⭐</span> Templates SaaS oficiales</h3>
+      <div class="resource-grid">
+        <a href="https://vercel.com/templates/authentication/next-js-saas-starter" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📦</span> Template</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Next.js SaaS Starter · Vercel oficial</div>
+          <div class="resource-source">vercel.com/templates · auth + Stripe + DB</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://vercel.com/templates/next.js/stripe-supabase-saas-starter-kit" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📦</span> Template</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Stripe + Supabase SaaS Starter Kit</div>
+          <div class="resource-source">vercel.com/templates · Oauth, subs, portal</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://vercel.com/templates/next.js/subscription-starter" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📦</span> Template</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Stripe Subscription Starter</div>
+          <div class="resource-source">vercel.com/templates</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://github.com/vercel/nextjs-stripe-template" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📦</span> Repo oficial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Next.js + Stripe · Template de Vercel</div>
+          <div class="resource-source">github.com/vercel</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">📖</span> Stripe en producción</h3>
+      <div class="resource-grid">
+        <a href="https://vercel.com/docs/integrations/ecommerce/stripe" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Docs</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Stripe Integration · Vercel docs</div>
+          <div class="resource-source">vercel.com/docs · de sandbox a live</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://egghead.io/lessons/supabase-configure-stripe-for-production-and-deploy-next-js-application-with-vercel" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Tutorial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Configure Stripe para producción + deploy</div>
+          <div class="resource-source">egghead.io · paso a paso</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 07 ============ -->
+<section class="part" id="part-7">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">07</div>
+      <div>
+        <h2 class="part-title">Construye lo que sea</h2>
+        <p class="part-summary">Primeros principios al estilo Musk: descompón cualquier problema desde la física. Más herramientas de scraping para lead-gen.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🧠</span> Primeros principios</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=NV3sBlRgzTI" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Entrevista</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">The First Principles Method · Explicado por Elon Musk</div>
+          <div class="resource-source">YouTube · entrevista con Kevin Rose</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://jamesclear.com/first-principles" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Ensayo</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">First Principles · Elon Musk on Thinking for Yourself</div>
+          <div class="resource-source">jamesclear.com</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://fs.blog/elon-musk-framework-thinking/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Framework</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Elon Musk · A Framework for Thinking</div>
+          <div class="resource-source">fs.blog (Farnam Street)</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://medium.com/the-mission/elon-musks-3-step-first-principles-thinking-how-to-think-and-solve-difficult-problems-like-a-ba1e73a9f6c0" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Aplicación</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">3-Step First Principles · Cómo aplicarlo</div>
+          <div class="resource-source">Medium · The Mission</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🔍</span> Lead-gen y scraping</h3>
+      <div class="resource-grid">
+        <a href="https://www.firecrawl.dev/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Tool</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Firecrawl · scrape + search + agent</div>
+          <div class="resource-source">firecrawl.dev · free tier</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=JHsZkB2K-jQ" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Tutorial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Web Scraping for AI · 15 Years of Secrets</div>
+          <div class="resource-source">YouTube</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 08 ============ -->
+<section class="part" id="part-8">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">08</div>
+      <div>
+        <h2 class="part-title">Sistemas de diseño</h2>
+        <p class="part-summary">Nano Banana para imágenes, ElevenLabs para voz y video. Docs oficiales con prompts probados y la API gratis.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎨</span> Imágenes con Nano Banana</h3>
+      <div class="resource-grid">
+        <a href="https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Guía oficial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Ultimate Prompting Guide for Nano Banana</div>
+          <div class="resource-source">Google Cloud Blog · prompts probados</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://ai.google.dev/gemini-api/docs/interactions/image-generation" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Docs</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Gemini API · Image Generation</div>
+          <div class="resource-source">ai.google.dev</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://gemini.google/overview/image-generation/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Overview</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Nano Banana 2 · Gemini AI image generator</div>
+          <div class="resource-source">gemini.google · ejemplos visuales</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://developer.puter.com/tutorials/free-unlimited-nano-banana-api/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Tutorial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Free Unlimited Nano Banana API · Puter.js</div>
+          <div class="resource-source">developer.puter.com · sin API key</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎬</span> Voz y video con ElevenLabs</h3>
+      <div class="resource-grid">
+        <a href="https://elevenlabs.io/docs/overview/capabilities/image-video" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Docs</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">ElevenLabs · Image &amp; Video</div>
+          <div class="resource-source">elevenlabs.io/docs · free tier</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 09 ============ -->
+<section class="part" id="part-9">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">09</div>
+      <div>
+        <h2 class="part-title">MCP avanzado</h2>
+        <p class="part-summary">De cero a tu propio servidor MCP en producción. Tutoriales paso a paso, ejemplos en GitHub y la guía completa del protocolo.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">⭐</span> Tutoriales paso a paso</h3>
+      <div class="resource-grid">
+        <a href="https://github.com/alejandro-ao/mcp-server-example" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📦</span> Code + Video</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">MCP Server Example · con video tutorial</div>
+          <div class="resource-source">github.com/alejandro-ao</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://towardsdatascience.com/model-context-protocol-mcp-tutorial-build-your-first-mcp-server-in-6-steps/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Tutorial</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">MCP Tutorial · Tu primer servidor en 6 pasos</div>
+          <div class="resource-source">Towards Data Science</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://dev.to/_d7eb1c1703182e3ce1782/mcp-server-tutorial-build-your-first-model-context-protocol-server-step-by-step-1ih" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> TypeScript</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">MCP Server Tutorial · Step by Step</div>
+          <div class="resource-source">dev.to · TypeScript + SDK oficial</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://devblogs.microsoft.com/dotnet/build-a-model-context-protocol-mcp-server-in-csharp/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> C#</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Build an MCP server in C#</div>
+          <div class="resource-source">Microsoft .NET Blog</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">📖</span> Teoría completa</h3>
+      <div class="resource-grid">
+        <a href="https://medium.com/@nimritakoul01/the-model-context-protocol-mcp-a-complete-tutorial-a3abe8a7f4ef" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Completo</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">The Model Context Protocol · Tutorial completo</div>
+          <div class="resource-source">Medium · Nimrita Koul</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://github.com/anaisbetts/mcp-youtube" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📦</span> Ejemplo</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">mcp-youtube · MCP server real</div>
+          <div class="resource-source">github.com/anaisbetts · referencia</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 10 ============ -->
+<section class="part" id="part-10">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">10</div>
+      <div>
+        <h2 class="part-title">Workflows multi-agente</h2>
+        <p class="part-summary">Orquestación, paralelismo, critic-actor. Los patrones que usan los equipos serios en producción.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">⭐</span> Patrones reales en producción</h3>
+      <div class="resource-grid">
+        <a href="https://www.techplained.com/claude-code-subagents-skills" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Workflows reales</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Subagents, Skills, Hooks · Real Workflows</div>
+          <div class="resource-source">TechPlained · equipos de 5 ingenieros</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.developersdigest.tech/blog/claude-code-agent-teams-subagents-2026" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Playbook</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code Agent Teams · Playbook 2026</div>
+          <div class="resource-source">developersdigest.tech</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://dev.to/owen_fox/claude-code-hooks-subagents-and-skills-complete-guide-hjm" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Guía</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Hooks, Subagents &amp; Skills · Complete Guide</div>
+          <div class="resource-source">dev.to · cost optimization</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=ASAaKhK1B5w" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Workflow</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Even Anthropic Engineers Use This Workflow</div>
+          <div class="resource-source">YouTube · cómo lo hacen ellos</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 11 ============ -->
+<section class="part" id="part-11">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">11</div>
+      <div>
+        <h2 class="part-title">Cumplimiento y producción</h2>
+        <p class="part-summary">Certificación oficial gratis, prep para el examen, mejores prácticas de seguridad. El camino "serio" de Anthropic.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">🎓</span> Certificación oficial</h3>
+      <div class="resource-grid">
+        <a href="https://anthropic.skilljar.com/claude-code-101" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎓</span> Curso + cert</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Claude Code 101 · Certificación gratis</div>
+          <div class="resource-source">anthropic.skilljar.com</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://nachoconesa.com/blog/certificado-claude-code-gratis?lang=en" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Cómo va</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">El certificado oficial · qué cubre, cómo lo obtienes</div>
+          <div class="resource-source">nachoconesa.com</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://medium.com/@roanmonteiro/a-detailed-claude-code-guide-for-the-anthropic-certified-architect-foundations-exam-cca-f-bd916130d8ec" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Examen</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Guía para el CCA-F · Certified Architect Foundations</div>
+          <div class="resource-source">Medium · Roan Brasil Monteiro</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">📖</span> Comparativa de cursos</h3>
+      <div class="resource-grid">
+        <a href="https://scrimba.com/articles/best-claude-code-tutorials-and-courses-in-2026/" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📖</span> Review</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Best Claude Code Tutorials and Courses in 2026</div>
+          <div class="resource-source">Scrimba · comparativa free vs paid</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://code.claude.com/docs/en/overview" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">📄</span> Docs</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Documentación oficial · Claude Code</div>
+          <div class="resource-source">code.claude.com/docs</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 12 ============ -->
+<section class="part" id="part-12">
+  <div class="container">
+    <div class="part-head">
+      <div class="part-number">12</div>
+      <div>
+        <h2 class="part-title">Conviértelo en $$$</h2>
+        <p class="part-summary">El curso original de "Build &amp; Sell" que inspiró todo, más resúmenes condensados y la guía oficial de Anthropic Academy.</p>
+      </div>
+    </div>
+
+    <div class="resource-group">
+      <h3><span class="icon">💰</span> Build &amp; Sell</h3>
+      <div class="resource-grid">
+        <a href="https://www.youtube.com/watch?v=QoQBzR1NIqI" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> 4 horas</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">CLAUDE CODE FULL COURSE 4 HOURS · Build &amp; Sell</div>
+          <div class="resource-source">YouTube · Jack Roberts · curso original</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=XuSFUvUdvQA" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Resumen</span>
+            <span class="lang-tag en">EN</span>
+          </div>
+          <div class="resource-title">Anthropic's 7 Hour Claude Code Course in 27 Minutes</div>
+          <div class="resource-source">YouTube · síntesis express</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=pc0jgufLWw8" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> Curso completo</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Claude Code 2026 · Completo en Español Actualizado</div>
+          <div class="resource-source">YouTube · monetización + automatización</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/watch?v=9bCdc0_87Ow" class="resource" target="_blank" rel="noopener">
+          <div class="resource-top">
+            <span class="resource-type"><span class="icon">🎥</span> De Cero a Pro</span>
+            <span class="lang-tag es">ES</span>
+          </div>
+          <div class="resource-title">Curso Completo Claude Code 3h · De Cero a Pro</div>
+          <div class="resource-source">YouTube · AILINK · enfoque clientes</div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-mark">Recursos curados</div>
+    <div class="foot-meta">12 partes · 50+ enlaces · todos gratuitos</div>
+    <div class="foot-links">
+      <a href="index.html">← Volver al currículo</a>
+      <a href="#part-1">↑ Subir arriba</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
